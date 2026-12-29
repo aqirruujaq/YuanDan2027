@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>钓鱼</title>
+        <link rel="icon" href="https://img.shields.io/badge/%E9%92%93-88f4ff" />
+
+        <script src="script.js" defer></script>
+
+        <link rel="stylesheet" href="style.css" />
+    </head>
+
+    <body class="flex column">
+        <div class="underline flex">
+            <div onclick="hard_reset()" class="canclick rightline">硬重置</div>
+            <div onclick="save()" class="canclick rightline">保存</div>
+            <div class="canclick flex">
+                <div onclick="toggle_auto_save()" class="canclick">
+                    自动保存:
+                </div>
+                <div id="autosave"></div>
+            </div>
+        </div>
+        <div class="flex flex1">
+            <div id="left_column" class="rightline">
+                <div style="background-color: paleturquoise">鱼</div>
+            </div>
+            <div id="right_column">
+                <div class="flex1 rightline flex column">
+                    <div class="flex underline">
+                        <div
+                            id="0"
+                            class="canclick rightline"
+                            onclick="select_area(0)"
+                        >
+                            淡水区域
+                        </div>
+                        <div
+                            id="1"
+                            class="canclick rightline"
+                            onclick="select_area(1)"
+                        >
+                            海水区域
+                        </div>
+                        <div
+                            id="2"
+                            class="canclick rightline"
+                            onclick="select_area(2)"
+                        >
+                            养殖区
+                        </div>
+                        <div
+                            id="3"
+                            class="canclick rightline"
+                            onclick="select_area(3)"
+                        >
+                            空岛
+                        </div>
+                        <div class="flex1"></div>
+                        <div class="flex">
+                            <div>几率:</div>
+                            <div id="probability"></div>
+                        </div>
+                    </div>
+                    <div id="area_info" class="underline"></div>
+                    <div class="flex1 center flex">
+                        <div
+                            id="fishing"
+                            class="canclick border1"
+                            onclick="toggle_rod()"
+                            style="background-color: yellow"
+                        >
+                            抛竿
+                        </div>
+                    </div>
+                    <div class="flex">
+                        <div
+                            class="canclick rightline topline"
+                            onclick="clear_info()"
+                        >
+                            清理日志
+                        </div>
+                    </div>
+                    <div
+                        style="
+                            height: 20vh;
+                            overflow: auto;
+                            border-top: 1px solid black;
+                        "
+                        class="flex column"
+                        id="info"
+                    ></div>
+                </div>
+                <div class="flex1 flex column">
+                    <div class="underline flex">
+                        <div>商店</div>
+                        <div class="flex1"></div>
+                        <div id="coin"></div>
+                    </div>
+                    <div class="flex1 flex column" id="shop">
+                        <div class="flex flex1">
+                            <div class="flex1 center flex">
+                                <div class="cargo" onclick="sell()">卖鱼</div>
+                            </div>
+                            <div class="flex1 center flex">
+                                <div class="cargo" id="s1" onclick="s1()">
+                                    自动钓鱼
+                                </div>
+                            </div>
+                            <div class="flex1 center flex">
+                                <div class="cargo" id="s2" onclick="s2()">
+                                    海水区地图
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex flex1">
+                            <div class="flex1 center flex">
+                                <div class="cargo" id="s3" onclick="s3()">
+                                    养殖区地图
+                                </div>
+                            </div>
+                            <div class="flex1 center flex">
+                                <div class="cargo" id="s4" onclick="s4()">
+                                    空岛地图
+                                </div>
+                            </div>
+                            <div class="flex1 center flex">
+                                <div class="cargo" id="s5" onclick="s5()">
+                                    卖gitfish
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

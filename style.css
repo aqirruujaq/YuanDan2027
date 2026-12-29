@@ -1,0 +1,110 @@
+* {
+    user-select: none;
+}
+
+*:hover {
+    cursor: default;
+}
+
+.margin10 {
+    margin: 10%;
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+    background-color: #eee;
+    display: flex;
+}
+
+.canclick {
+    cursor: pointer;
+}
+
+.grey {
+    background-color: lightslategrey;
+}
+
+.underline {
+    border-bottom: 1px solid black;
+}
+
+.rightline {
+    border-right: 1px solid black;
+}
+
+.width10 {
+    width: 10%;
+}
+
+.flex {
+    display: flex;
+}
+
+.flex1 {
+    flex: 1;
+}
+
+.flex2 {
+    flex: 2;
+}
+
+#left_column {
+    width: 20vw;
+    display: flex;
+    flex-direction: column;
+}
+
+#right_column {
+    flex: 1;
+    display: flex;
+}
+
+.center {
+    justify-content: center;
+    align-items: center;
+}
+
+.centered_text {
+    text-align: center;
+}
+
+.column {
+    flex-direction: column;
+}
+
+.border1 {
+    border: 1px solid black;
+}
+
+.topline {
+    border-top: 1px solid black;
+}
+
+#info {
+    scrollbar-width: none;
+}
+
+.cargo:hover {
+    background-color: yellowgreen;
+    cursor: pointer;
+}
+
+.cargo.purchased:hover {
+    cursor: default;
+}
+
+.cargo {
+    border: 1px solid black;
+    background-color: yellow;
+}
+
+.cargo.purchased {
+    border: 1px solid black;
+    background-color: gray;
+}
+
+/*The following code is used as a debug*/
+/** {
+    border: 1px solid black;
+}*/
