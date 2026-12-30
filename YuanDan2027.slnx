@@ -1,0 +1,7 @@
+<Solution>
+    <Project Path="YuanDan2027/YuanDan2027.csproj" />
+    <Project Path="YuanDan2027.Avalonia.Browser/YuanDan2027.Avalonia.Browser.csproj" />
+    <Project Path="YuanDan2027.Avalonia.Desktop/YuanDan2027.Avalonia.Desktop.csproj" />
+    <Project Path="YuanDan2027.Avalonia.Interface/YuanDan2027.Avalonia.Interface.csproj" />
+    <Project Path="YuanDan2027.Avalonia.Preview/YuanDan2027.Avalonia.Preview.csproj" />
+</Solution>

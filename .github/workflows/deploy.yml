@@ -1,0 +1,45 @@
+name: Deploy Avalonia Web to GitHub Pages
+
+on:
+  push:
+    branches: [ main ] 
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  build-and-deploy:
+    runs-on: debian-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: 1. 拉取代码
+        uses: actions/checkout@v4
+
+      - name: 2. 安装 .NET 环境
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '11.0.x'
+
+      - name: 3. 安装 WebAssembly 编译工具链
+        run: dotnet workload install wasm-tools
+
+      - name: 4. 编译发布网页版
+        run: dotnet publish YourApp.Browser/YourApp.Browser.csproj -c Release
+
+      - name: 5. 禁用 Jekyll（防止 _framework 文件夹被 GitHub 屏蔽）
+        run: touch YourApp.Browser/bin/Release/net9.0-browser/publish/wwwroot/.nojekyll
+
+      - name: 6. 打包静态网页产物
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: YourApp.Browser/bin/Release/net9.0-browser/publish/wwwroot
+
+      - name: 7. 部署到 GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
